@@ -1,0 +1,14 @@
+CREATORBOOST - RENDER UPLOAD (read first)
+
+Do NOT upload this zip file itself to GitHub. Unzip it first.
+
+1. Unzip CreatorBoost_Render_Upload_Only.zip on your computer/phone.
+2. Open your GitHub repo creatorboost-ai. Delete creatorboost_fixed.zip from the repo if it is there.
+3. Add file > Upload files. Drag in everything EXCEPT the src folder. Commit.
+   You must see render.yaml and package.json at the top level of the repo.
+4. Add file > Upload files again. Drag in the src folder only (97 files). Commit.
+5. Go back to Render > New > Blueprint > select the repo.
+6. Blueprint Path: leave it EMPTY (delete creatorboost_fixed.zip from that field). Click Retry / Connect.
+7. "Review Blueprint configurations" should now show creatorboost-ai (web service) and creatorboost-db (Postgres). Then Apply / Create.
+8. When Render asks for values, fill APP_URL later with your Render URL; GEMINI_API_KEY and SUPER_ADMIN_EMAILS (your email) now if you have them. Google/YouTube/Stripe can be left for later.
+9. Send Muse the Render URL (creatorboost-ai.onrender.com) or a screenshot of any error.

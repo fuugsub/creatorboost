@@ -1,0 +1,8 @@
+{
+  "name": "CreatorBoost AI",
+  "description": "AI-powered YouTube organic subscriber growth, video strategy analysis, and campaign management platform for creators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

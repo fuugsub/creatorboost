@@ -1,0 +1,61 @@
+services:
+  - type: web
+    name: creatorboost-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22.18.0"
+      - key: NODE_ENV
+        value: production
+      - key: SQL_HOST
+        fromDatabase:
+          name: creatorboost-db
+          property: host
+      - key: SQL_PORT
+        fromDatabase:
+          name: creatorboost-db
+          property: port
+      - key: SQL_USER
+        fromDatabase:
+          name: creatorboost-db
+          property: user
+      - key: SQL_PASSWORD
+        fromDatabase:
+          name: creatorboost-db
+          property: password
+      - key: SQL_DB_NAME
+        fromDatabase:
+          name: creatorboost-db
+          property: database
+      - key: SQL_SSL
+        value: "true"
+      - key: APP_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TOKEN_ENCRYPTION_KEY
+        generateValue: true
+      - key: SUPER_ADMIN_EMAILS
+        sync: false
+      - key: MARKETPLACE_DOWNLOAD_SIGNING_SECRET
+        generateValue: true
+      - key: GOOGLE_OAUTH_CLIENT_ID
+        sync: false
+      - key: GOOGLE_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+
+databases:
+  - name: creatorboost-db
+    plan: free
+    databaseName: creatorboost
+    user: creatorboost
